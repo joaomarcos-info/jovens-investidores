@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestJovem - Aprenda a investir de forma divertida</title>
+    <style>
+        :root {
+            --color-primary: #1E3A8A;
+            --color-secondary: #10B981;
+            --color-accent: #F59E0B;
+            --color-purple: #8B5CF6;
+            --color-coral: #F87171;
+            --color-turquoise: #06B6D4;
+            --color-bg: #F9FAFB;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            margin-top: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .section {
+            padding: 4rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .trails {
+            background-color: #f3f4f6;
+        }
+
+        .trail-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .trail-card {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .trail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .trail-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .trail-content {
+            padding: 1.5rem;
+        }
+
+        .trail-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .level-beginner {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .level-intermediate {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .level-advanced {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .trail-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .trail-card p {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .testimonials {
+            background-color: white;
+        }
+
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: #f9fafb;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background-color: white;
+            color: var(--color-secondary);
+            padding: 0.75rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent);
+        }
+
+        .footer-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                Invest<span>Jovem</span>
+            </div>
+            <div class="nav-links">
+                <a href="trilhas.html">Trilhas</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="metas.html">Metas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#login" class="btn btn-outline">Entrar</a>
+                <a href="#cadastro" class="btn btn-primary">Cadastre-se</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Aprenda a investir de forma divertida e interativa</h1>
+            <p>Transforme seu futuro financeiro com uma plataforma educativa feita especialmente para jovens que querem começar a investir.</p>
+            <div class="hero-buttons">
+                <a href="#cadastro" class="btn btn-primary">Comece Agora</a>
+                <a href="trilhas.html" class="btn btn-outline">Conheça as Trilhas</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80" alt="Jovens investindo" class="hero-image">
+        </div>
+    </section>
+
+    <section class="section" id="recursos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que escolher o InvestJovem?</h2>
+                <p>Nossa plataforma combina educação financeira de qualidade com elementos de gamificação para tornar o aprendizado sobre investimentos mais atrativo e eficaz.</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Aprenda jogando</h3>
+                    <p>Sistema de gamificação com pontos, níveis, desafios e recompensas que tornam o aprendizado mais divertido e motivador.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Simulador de investimentos</h3>
+                    <p>Pratique estratégias de investimento em um ambiente seguro, sem riscos reais, com dados e cenários realistas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Metas financeiras</h3>
+                    <p>Defina objetivos, acompanhe seu progresso e receba orientações personalizadas para alcançá-los mais rapidamente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Comunidade ativa</h3>
+                    <p>Conecte-se com outros jovens investidores, compartilhe experiências e aprenda com quem está no mesmo caminho.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Investimentos acessíveis</h3>
+                    <p>Descubra opções de investimento com baixo custo de entrada, ideais para quem está começando com pouco capital.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Acesso em qualquer lugar</h3>
+                    <p>Plataforma totalmente responsiva que funciona perfeitamente em smartphones, tablets e computadores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section trails" id="trilhas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trilhas de Aprendizado</h2>
+                <p>Percursos educacionais estruturados para guiar seu aprendizado de forma progressiva, do básico ao avançado.</p>
+            </div>
+            <div class="trail-cards">
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                    <div class="trail-content">
+                        <span class="trail-level level-beginner">Iniciante</span>
+                        <h3>Fundamentos Financeiros</h3>
+                        <p>Aprenda conceitos básicos como orçamento, poupança, juros compostos e inflação para construir uma base sólida.</p>
+                        <a href="trilhas.html" class="btn btn-primary">Começar</a>
+                    </div>
+                </div>
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                    <div class="trail-content">
+                        <span class="trail-level level-beginner">Iniciante</span>
+                        <h3>Primeiros Investimentos</h3>
+                        <p>Conheça opções de baixo risco como Tesouro Direto, CDBs, LCIs e LCAs, ideais para quem está começando.</p>
+                        <a href="trilhas.html" class="btn btn-primary">Começar</a>
+                    </div>
+                </div>
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                    <div class="trail-content">
+                        <span class="trail-level level-intermediate">Intermediário</span>
+                        <h3>Diversificação e Estratégia</h3>
+                        <p>Aprenda a montar uma carteira diversificada e desenvolver estratégias para diferentes cenários econômicos.</p>
+                        <a href="trilhas.html" class="btn btn-primary">Começar</a>
+                    </div>
+                </div>
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                    <div class="trail-content">
+                        <span class="trail-level level-advanced">Avançado</span>
+                        <h3>Investimentos Temáticos</h3>
+                        <p>Explore áreas específicas como investimentos sustentáveis, tecnologia e mercados internacionais.</p>
+                        <a href="trilhas.html" class="btn btn-primary">Começar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que dizem nossos usuários</h2>
+                <p>Histórias reais de jovens que transformaram sua relação com o dinheiro através da nossa plataforma.</p>
+            </div>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Antes do InvestJovem, eu achava que investir era só para quem tinha muito dinheiro. Hoje, com 22 anos, já tenho uma carteira diversificada e estou no caminho certo para realizar meus sonhos."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Mariana Silva</h4>
+                            <p>Estudante de Engenharia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "A gamificação fez toda a diferença! Nunca imaginei que aprender sobre finanças poderia ser tão divertido. Em 6 meses, já conquistei 15 medalhas e montei minha reserva de emergência."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Lucas Oliveira</h4>
+                            <p>Designer Gráfico</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "O simulador de carteira me ajudou a perder o medo de investir. Pude testar diferentes estratégias sem arriscar meu dinheiro real, e agora me sinto confiante para fazer meus primeiros investimentos."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/68.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Camila Santos</h4>
+                            <p>Estudante de Medicina</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta">
+        <div class="container">
+            <h2>Comece sua jornada financeira hoje mesmo</h2>
+            <p>Junte-se a milhares de jovens que estão transformando seu futuro financeiro de forma divertida e educativa.</p>
+            <a href="#cadastro" class="btn cta-btn">Criar Conta Gratuita</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Invest<span>Jovem</span></div>
+                <p class="footer-description">Plataforma educativa que combina investimentos financeiros e gamificação para engajar jovens no mundo das finanças.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="metas.html">Metas</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">Glossário</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 InvestJovem. Todos os direitos reservados.
+        </div>
+    </footer>
+</body>
+</html>

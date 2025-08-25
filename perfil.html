@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário - InvestJovem</title>
+    <style>
+        :root {
+            --color-primary: #1E3A8A;
+            --color-secondary: #10B981;
+            --color-accent: #F59E0B;
+            --color-purple: #8B5CF6;
+            --color-coral: #F87171;
+            --color-turquoise: #06B6D4;
+            --color-bg: #F9FAFB;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-danger: #EF4444;
+            --color-info: #3B82F6;
+            --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--color-coral);
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-primary);
+        }
+
+        .section {
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+            color: white;
+            padding: 3rem 1rem 6rem;
+            position: relative;
+            margin-bottom: 5rem;
+        }
+
+        .profile-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .profile-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-top: -5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .profile-username {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .profile-level {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            text-align: center;
+        }
+
+        .level-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color-secondary) 75%, #e5e7eb 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .level-circle::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: white;
+        }
+
+        .level-number {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .level-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .profile-tab {
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .profile-tab:hover {
+            color: var(--color-primary);
+        }
+
+        .profile-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .dashboard-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .section-action {
+            font-size: 0.875rem;
+            color: var(--color-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-action:hover {
+            text-decoration: underline;
+        }
+
+        .portfolio-summary {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .portfolio-value {
+            text-align: right;
+        }
+
+        .value-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .value-change {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .change-positive {
+            color: var(--color-success);
+        }
+
+        .change-negative {
+            color: var(--color-danger);
+        }
+
+        .portfolio-chart {
+            height: 200px;
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+
+        .portfolio-assets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .asset-card {
+            background-color: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .asset-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .asset-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .asset-allocation {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .asset-change {
+            font-size: 0.75rem;
+        }
+
+        .goals-list {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+        }
+
+        .goal-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .goal-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .goal-name {
+            font-weight: 500;
+        }
+
+        .goal-target {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .goal-progress {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .progress-low {
+            background-color: var(--color-coral);
+            width: 20%;
+        }
+
+        .progress-medium {
+            background-color: var(--color-accent);
+            width: 45%;
+        }
+
+        .progress-high {
+            background-color: var(--color-secondary);
+            width: 75%;
+        }
+
+        .goal-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .activity-list {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .activity-item:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+
+        .achievement-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .achievement-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-date {
+            font-size: 0.625rem;
+            color: var(--color-text-light);
+        }
+
+        .locked-achievement .achievement-icon {
+            background-color: #e5e7eb;
+            color: #9ca3af;
+        }
+
+        .locked-achievement .achievement-name {
+            color: #9ca3af;
+        }
+
+        .sidebar-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .trails-progress {
+            margin-bottom: 1.5rem;
+        }
+
+        .trail-item {
+            margin-bottom: 1rem;
+        }
+
+        .trail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trail-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .trail-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .trail-percentage {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .trail-progress {
+            height: 6px;
+            background-color: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .trail-progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            background-color: var(--color-secondary);
+        }
+
+        .progress-75 {
+            width: 75%;
+        }
+
+        .progress-25 {
+            width: 25%;
+        }
+
+        .progress-50 {
+            width: 50%;
+        }
+
+        .progress-10 {
+            width: 10%;
+        }
+
+        .challenges-list {
+            margin-bottom: 1rem;
+        }
+
+        .challenge-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            background-color: #f9fafb;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .challenge-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .challenge-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .challenge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .challenge-content {
+            flex: 1;
+        }
+
+        .challenge-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .challenge-description {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .challenge-reward {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+
+        .leaderboard-list {
+            margin-top: 1rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .leaderboard-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .rank-1 {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .rank-2 {
+            background-color: #94a3b8;
+            color: white;
+        }
+
+        .rank-3 {
+            background-color: #d97706;
+            color: white;
+        }
+
+        .leaderboard-user {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .leaderboard-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: white;
+        }
+
+        .leaderboard-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .leaderboard-points {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .current-user {
+            background-color: #f0f9ff;
+        }
+
+        .round-up-card {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+            color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .round-up-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .round-up-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .round-up-stat {
+            text-align: center;
+        }
+
+        .round-up-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .round-up-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .round-up-progress {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .round-up-bar {
+            height: 100%;
+            border-radius: 4px;
+            background-color: white;
+            width: 65%;
+        }
+
+        .round-up-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .interests-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .interest-tag {
+            background-color: #f3f4f6;
+            color: var(--color-text);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .interest-tag.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .add-tag {
+            background-color: #e5e7eb;
+            color: var(--color-text-light);
+            cursor: pointer;
+        }
+
+        .add-tag:hover {
+            background-color: #d1d5db;
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+
+        .settings-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .settings-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-label {
+            font-size: 0.875rem;
+            color: var(--color-text);
+        }
+
+        .toggle {
+            position: relative;
+            width: 40px;
+            height: 20px;
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle.active {
+            background-color: var(--color-secondary);
+        }
+
+        .toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active::before {
+            transform: translateX(20px);
+        }
+
+        .notification-settings {
+            margin-top: 1.5rem;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info {
+            flex: 1;
+        }
+
+        .notification-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-description {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-outline:hover {
+            background-color: #f9fafb;
+        }
+
+        .transactions-list {
+            margin-top: 1.5rem;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .transaction-date {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .amount-positive {
+            color: var(--color-success);
+        }
+
+        .amount-negative {
+            color: var(--color-danger);
+        }
+
+        .transaction-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            margin-left: 1rem;
+        }
+
+        .status-completed {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-failed {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .recommendation-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .recommendation-content {
+            padding: 1.5rem;
+        }
+
+        .recommendation-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            background-color: #f3f4f6;
+            color: var(--color-text);
+            margin-bottom: 0.75rem;
+        }
+
+        .recommendation-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-description {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent);
+        }
+
+        .footer-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .profile-avatar {
+                margin: 0 auto;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .profile-level {
+                position: static;
+                margin-top: 1.5rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-assets {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Invest<span>Jovem</span></a>
+            <div class="nav-links">
+                <a href="trilhas.html">Trilhas</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="metas.html">Metas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    M
+                </div>
+                <div class="notification-badge">3</div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="profile-header">
+        <div class="profile-header-content">
+            <!-- Conteúdo do cabeçalho -->
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="profile-card">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        M
+                    </div>
+                    <div class="profile-details">
+                        <h1 class="profile-name">Mateus Silva</h1>
+                        <p class="profile-username">@mateus.investidor</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">R$ 8.750,00</div>
+                                <div class="stat-label">Carteira</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">Metas Ativas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Conquistas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1.250</div>
+                                <div class="stat-label">Pontos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-level">
+                    <div class="level-circle">
+                        <div class="level-number">15</div>
+                    </div>
+                    <div class="level-label">Investidor Intermediário</div>
+                </div>
+
+                <div class="profile-tabs">
+                    <div class="profile-tab active">Dashboard</div>
+                    <div class="profile-tab">Carteira</div>
+                    <div class="profile-tab">Metas</div>
+                    <div class="profile-tab">Atividades</div>
+                    <div class="profile-tab">Conquistas</div>
+                    <div class="profile-tab">Configurações</div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-main">
+                        <div class="portfolio-summary">
+                            <div class="portfolio-header">
+                                <h2 class="portfolio-title">Minha Carteira</h2>
+                                <div class="portfolio-value">
+                                    <div class="value-amount">R$ 8.750,00</div>
+                                    <div class="value-change change-positive">
+                                        <span>+R$ 320,50 (3,8%)</span>
+                                        <span>↑</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-chart">
+                                [Gráfico de evolução da carteira ao longo do tempo]
+                            </div>
+                            <div class="portfolio-assets">
+                                <div class="asset-card">
+                                    <div class="asset-icon">💰</div>
+                                    <div class="asset-name">Tesouro Selic</div>
+                                    <div class="asset-allocation">45%</div>
+                                    <div class="asset-change change-positive">+2,5%</div>
+                                </div>
+                                <div class="asset-card">
+                                    <div class="asset-icon">🏦</div>
+                                    <div class="asset-name">CDB</div>
+                                    <div class="asset-allocation">30%</div>
+                                    <div class="asset-change change-positive">+3,2%</div>
+                                </div>
+                                <div class="asset-card">
+                                    <div class="asset-icon">🏢</div>
+                                    <div class="asset-name">LCI</div>
+                                    <div class="asset-allocation">15%</div>
+                                    <div class="asset-change change-positive">+2,8%</div>
+                                </div>
+                                <div class="asset-card">
+                                    <div class="asset-icon">📈</div>
+                                    <div class="asset-name">Ações</div>
+                                    <div class="asset-allocation">10%</div>
+                                    <div class="asset-change change-positive">+8,5%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Minhas Metas Financeiras</h2>
+                                <a href="metas.html" class="section-action">Ver todas →</a>
+                            </div>
+                            <div class="goals-list">
+                                <div class="goal-item">
+                                    <div class="goal-header">
+                                        <div class="goal-name">Reserva de Emergência</div>
+                                        <div class="goal-target">R$ 9.000,00</div>
+                                    </div>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar progress-high"></div>
+                                    </div>
+                                    <div class="goal-details">
+                                        <span>R$ 6.750,00 (75%)</span>
+                                        <span>7 meses restantes</span>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-header">
+                                        <div class="goal-name">Viagem para Europa</div>
+                                        <div class="goal-target">R$ 15.000,00</div>
+                                    </div>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar progress-medium"></div>
+                                    </div>
+                                    <div class="goal-details">
+                                        <span>R$ 6.750,00 (45%)</span>
+                                        <span>14 meses restantes</span>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-header">
+                                        <div class="goal-name">Entrada do Apartamento</div>
+                                        <div class="goal-target">R$ 50.000,00</div>
+                                    </div>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar progress-low"></div>
+                                    </div>
+                                    <div class="goal-details">
+                                        <span>R$ 10.000,00 (20%)</span>
+                                        <span>32 meses restantes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Atividades Recentes</h2>
+                                <a href="#" class="section-action">Ver todas →</a>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">💰</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Aporte de R$ 300,00 na meta "Reserva de Emergência"</div>
+                                        <div class="activity-time">Hoje, 14:30</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏆</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Conquista desbloqueada: "Investidor Consistente"</div>
+                                        <div class="activity-time">Ontem, 19:15</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">📚</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Concluiu o módulo "Juros Compostos" na trilha Fundamentos</div>
+                                        <div class="activity-time">Ontem, 16:45</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">📊</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Investimento de R$ 500,00 em Tesouro Selic</div>
+                                        <div class="activity-time">3 dias atrás</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Recomendações Personalizadas</h2>
+                            </div>
+                            <div class="recommendations-grid">
+                                <div class="recommendation-card">
+                                    <div class="recommendation-image" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                                    <div class="recommendation-content">
+                                        <span class="recommendation-tag">Investimento</span>
+                                        <h3 class="recommendation-title">CDB com rentabilidade de 110% do CDI</h3>
+                                        <p class="recommendation-description">Oportunidade de investimento com liquidez diária e rentabilidade acima da média.</p>
+                                        <div class="recommendation-stats">
+                                            <span>Risco: Baixo</span>
+                                            <span>Prazo: 1-2 anos</span>
+                                        </div>
+                                        <a href="#" class="btn btn-primary">Saiba mais</a>
+                                    </div>
+                                </div>
+                                <div class="recommendation-card">
+                                    <div class="recommendation-image" style="background-image: url('https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                                    <div class="recommendation-content">
+                                        <span class="recommendation-tag">Aprendizado</span>
+                                        <h3 class="recommendation-title">Trilha de Renda Variável</h3>
+                                        <p class="recommendation-description">Aprenda sobre o mercado de ações e como diversificar sua carteira com segurança.</p>
+                                        <div class="recommendation-stats">
+                                            <span>Nível: Intermediário</span>
+                                            <span>Duração: 4-5 horas</span>
+                                        </div>
+                                        <a href="#" class="btn btn-primary">Começar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-sidebar">
+                        <div class="round-up-card">
+                            <h3 class="round-up-title">Arredondamento de Compras</h3>
+                            <div class="round-up-stats">
+                                <div class="round-up-stat">
+                                    <div class="round-up-value">R$ 78,50</div>
+                                    <div class="round-up-label">Este mês</div>
+                                </div>
+                                <div class="round-up-stat">
+                                    <div class="round-up-value">R$ 325,75</div>
+                                    <div class="round-up-label">Total</div>
+                                </div>
+                            </div>
+                            <div class="round-up-progress">
+                                <div class="round-up-bar"></div>
+                            </div>
+                            <div class="round-up-details">
+                                <span>Meta: R$ 120,00</span>
+                                <span>65% concluído</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">Progresso nas Trilhas</h3>
+                            <div class="trails-progress">
+                                <div class="trail-item">
+                                    <div class="trail-header">
+                                        <div class="trail-name">Fundamentos Financeiros</div>
+                                        <div class="trail-percentage">75%</div>
+                                    </div>
+                                    <div class="trail-progress">
+                                        <div class="trail-progress-bar progress-75"></div>
+                                    </div>
+                                </div>
+                                <div class="trail-item">
+                                    <div class="trail-header">
+                                        <div class="trail-name">Primeiros Investimentos</div>
+                                        <div class="trail-percentage">25%</div>
+                                    </div>
+                                    <div class="trail-progress">
+                                        <div class="trail-progress-bar progress-25"></div>
+                                    </div>
+                                </div>
+                                <div class="trail-item">
+                                    <div class="trail-header">
+                                        <div class="trail-name">Psicologia do Investidor</div>
+                                        <div class="trail-percentage">50%</div>
+                                    </div>
+                                    <div class="trail-progress">
+                                        <div class="trail-progress-bar progress-50"></div>
+                                    </div>
+                                </div>
+                                <div class="trail-item">
+                                    <div class="trail-header">
+                                        <div class="trail-name">Diversificação e Estratégia</div>
+                                        <div class="trail-percentage">10%</div>
+                                    </div>
+                                    <div class="trail-progress">
+                                        <div class="trail-progress-bar progress-10"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="trilhas.html" class="btn btn-primary" style="width: 100%;">Continuar Aprendizado</a>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">Desafios Ativos</h3>
+                            <div class="challenges-list">
+                                <div class="challenge-item">
+                                    <div class="challenge-icon">💰</div>
+                                    <div class="challenge-content">
+                                        <div class="challenge-name">Economista da Semana</div>
+                                        <div class="challenge-description">Economize 10% da sua renda esta semana</div>
+                                    </div>
+                                    <div class="challenge-reward">+50 pts</div>
+                                </div>
+                                <div class="challenge-item">
+                                    <div class="challenge-icon">📊</div>
+                                    <div class="challenge-content">
+                                        <div class="challenge-name">Mestre em Diversificação</div>
+                                        <div class="challenge-description">Tenha 4 tipos diferentes de investimentos</div>
+                                    </div>
+                                    <div class="challenge-reward">+100 pts</div>
+                                </div>
+                                <div class="challenge-item">
+                                    <div class="challenge-icon">📚</div>
+                                    <div class="challenge-content">
+                                        <div class="challenge-name">Estudante Dedicado</div>
+                                        <div class="challenge-description">Complete 3 módulos em uma trilha</div>
+                                    </div>
+                                    <div class="challenge-reward">+75 pts</div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">Ver Todos os Desafios</a>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">Ranking Semanal</h3>
+                            <div class="leaderboard-list">
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank rank-1">1</div>
+                                    <div class="leaderboard-user">
+                                        <div class="leaderboard-avatar">C</div>
+                                        <div class="leaderboard-name">Carlos A.</div>
+                                    </div>
+                                    <div class="leaderboard-points">1.850 pts</div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank rank-2">2</div>
+                                    <div class="leaderboard-user">
+                                        <div class="leaderboard-avatar">J</div>
+                                        <div class="leaderboard-name">Julia M.</div>
+                                    </div>
+                                    <div class="leaderboard-points">1.720 pts</div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank rank-3">3</div>
+                                    <div class="leaderboard-user">
+                                        <div class="leaderboard-avatar">R</div>
+                                        <div class="leaderboard-name">Rafael S.</div>
+                                    </div>
+                                    <div class="leaderboard-points">1.645 pts</div>
+                                </div>
+                                <div class="leaderboard-item current-user">
+                                    <div class="leaderboard-rank">5</div>
+                                    <div class="leaderboard-user">
+                                        <div class="leaderboard-avatar">M</div>
+                                        <div class="leaderboard-name">Mateus S. (Você)</div>
+                                    </div>
+                                    <div class="leaderboard-points">1.250 pts</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title">Áreas de Interesse</h3>
+                            <div class="interests-tags">
+                                <div class="interest-tag active">Tecnologia</div>
+                                <div class="interest-tag active">Sustentabilidade</div>
+                                <div class="interest-tag active">Educação</div>
+                                <div class="interest-tag">Saúde</div>
+                                <div class="interest-tag">Energia</div>
+                                <div class="interest-tag add-tag">+ Adicionar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Conquistas (inicialmente oculta) -->
+                <div style="display: none;">
+                    <div class="section-header">
+                        <h2 class="section-title">Minhas Conquistas</h2>
+                    </div>
+                    <div class="achievements-grid">
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🚀</div>
+                            <div class="achievement-name">Primeiro Investimento</div>
+                            <div class="achievement-date">15/05/2025</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">💰</div>
+                            <div class="achievement-name">Reserva Iniciada</div>
+                            <div class="achievement-date">18/05/2025</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">📚</div>
+                            <div class="achievement-name">Estudante Dedicado</div>
+                            <div class="achievement-date">22/05/2025</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-name">Investidor Consistente</div>
+                            <div class="achievement-date">30/05/2025</div>
+                        </div>
+                        <div class="achievement-card locked-achievement">
+                            <div class="achievement-icon">🌟</div>
+                            <div class="achievement-name">Mestre em Diversificação</div>
+                            <div class="achievement-date">Bloqueado</div>
+                        </div>
+                        <div class="achievement-card locked-achievement">
+                            <div class="achievement-icon">💎</div>
+                            <div class="achievement-name">Meta Alcançada</div>
+                            <div class="achievement-date">Bloqueado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Configurações (inicialmente oculta) -->
+                <div style="display: none;">
+                    <div class="settings-section">
+                        <h3 class="settings-title">Informações Pessoais</h3>
+                        <div class="settings-form">
+                            <div>
+                                <div class="form-group">
+                                    <label class="form-label">Nome Completo</label>
+                                    <input type="text" class="form-input" value="Mateus Silva">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">E-mail</label>
+                                    <input type="email" class="form-input" value="mateus.silva@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Telefone</label>
+                                    <input type="tel" class="form-input" value="(11) 98765-4321">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="form-group">
+                                    <label class="form-label">Data de Nascimento</label>
+                                    <input type="date" class="form-input" value="1998-05-15">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Ocupação</label>
+                                    <input type="text" class="form-input" value="Estudante de Engenharia">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Cidade/Estado</label>
+                                    <input type="text" class="form-input" value="São Paulo, SP">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Preferências</h3>
+                        <div class="toggle-switch">
+                            <div class="toggle active"></div>
+                            <div class="toggle-label">Modo escuro</div>
+                        </div>
+                        <div class="toggle-switch" style="margin-top: 1rem;">
+                            <div class="toggle"></div>
+                            <div class="toggle-label">Mostrar saldo no dashboard</div>
+                        </div>
+                        <div class="toggle-switch" style="margin-top: 1rem;">
+                            <div class="toggle active"></div>
+                            <div class="toggle-label">Participar do ranking semanal</div>
+                        </div>
+
+                        <div class="notification-settings">
+                            <h4 style="margin-bottom: 1rem; font-size: 1rem;">Notificações</h4>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-name">Atualizações da carteira</div>
+                                    <div class="notification-description">Receba notificações sobre mudanças na sua carteira</div>
+                                </div>
+                                <div class="toggle active"></div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-name">Lembretes de metas</div>
+                                    <div class="notification-description">Receba lembretes sobre suas metas financeiras</div>
+                                </div>
+                                <div class="toggle active"></div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-name">Novas conquistas</div>
+                                    <div class="notification-description">Seja notificado quando desbloquear conquistas</div>
+                                </div>
+                                <div class="toggle active"></div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-name">Novidades e promoções</div>
+                                    <div class="notification-description">Receba informações sobre novos recursos e ofertas</div>
+                                </div>
+                                <div class="toggle"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn-outline">Cancelar</button>
+                        <button class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                </div>
+
+                <!-- Seção de Carteira (inicialmente oculta) -->
+                <div style="display: none;">
+                    <div class="section-header">
+                        <h2 class="section-title">Minha Carteira de Investimentos</h2>
+                        <a href="simulador.html" class="section-action">Simular Novo Investimento →</a>
+                    </div>
+
+                    <div class="portfolio-summary" style="margin-bottom: 2rem;">
+                        <div class="portfolio-header">
+                            <h2 class="portfolio-title">Resumo da Carteira</h2>
+                            <div class="portfolio-value">
+                                <div class="value-amount">R$ 8.750,00</div>
+                                <div class="value-change change-positive">
+                                    <span>+R$ 320,50 (3,8%)</span>
+                                    <span>↑</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-chart" style="height: 300px;">
+                            [Gráfico detalhado de evolução da carteira ao longo do tempo]
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <h2 class="section-title">Transações Recentes</h2>
+                    </div>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon">💰</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">Aporte em Tesouro Selic</div>
+                                <div class="transaction-date">31/05/2025</div>
+                            </div>
+                            <div class="transaction-amount amount-negative">- R$ 500,00</div>
+                            <div class="transaction-status status-completed">Concluído</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon">💸</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">Rendimento CDB</div>
+                                <div class="transaction-date">28/05/2025</div>
+                            </div>
+                            <div class="transaction-amount amount-positive">+ R$ 45,75</div>
+                            <div class="transaction-status status-completed">Concluído</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon">🏦</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">Aporte em CDB</div>
+                                <div class="transaction-date">15/05/2025</div>
+                            </div>
+                            <div class="transaction-amount amount-negative">- R$ 300,00</div>
+                            <div class="transaction-status status-completed">Concluído</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon">📈</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">Compra de Ações PETR4</div>
+                                <div class="transaction-date">10/05/2025</div>
+                            </div>
+                            <div class="transaction-amount amount-negative">- R$ 250,00</div>
+                            <div class="transaction-status status-completed">Concluído</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon">💰</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">Arredondamento de Compras</div>
+                                <div class="transaction-date">05/05/2025</div>
+                            </div>
+                            <div class="transaction-amount amount-negative">- R$ 35,50</div>
+                            <div class="transaction-status status-completed">Concluído</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Invest<span>Jovem</span></div>
+                <p class="footer-description">Plataforma educativa que combina investimentos financeiros e gamificação para engajar jovens no mundo das finanças.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="metas.html">Metas</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">Glossário</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 InvestJovem. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade básica para o protótipo
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileTabs = document.querySelectorAll('.profile-tab');
+            const toggles = document.querySelectorAll('.toggle');
+            
+            // Alternar entre abas do perfil (simulação visual apenas)
+            profileTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    profileTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    // Em uma implementação real, aqui mostraríamos o conteúdo correspondente
+                });
+            });
+            
+            // Alternar estados de toggle
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

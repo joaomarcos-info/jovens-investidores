@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilhas de Aprendizado - InvestJovem</title>
+    <style>
+        :root {
+            --color-primary: #1E3A8A;
+            --color-secondary: #10B981;
+            --color-accent: #F59E0B;
+            --color-purple: #8B5CF6;
+            --color-coral: #F87171;
+            --color-turquoise: #06B6D4;
+            --color-bg: #F9FAFB;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section {
+            padding: 4rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .trails-hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 1rem;
+        }
+
+        .trails-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .trails-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .trail-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+            color: var(--color-text);
+            border: 1px solid #e5e7eb;
+        }
+
+        .filter-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .trails-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .trail-card {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .trail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .trail-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .trail-level {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .level-beginner {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .level-intermediate {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .level-advanced {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .trail-content {
+            padding: 1.5rem;
+        }
+
+        .trail-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .trail-card p {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .trail-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .trail-progress {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            background-color: var(--color-secondary);
+        }
+
+        .progress-0 {
+            width: 0%;
+        }
+
+        .progress-25 {
+            width: 25%;
+        }
+
+        .progress-50 {
+            width: 50%;
+        }
+
+        .progress-75 {
+            width: 75%;
+        }
+
+        .trail-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .trail-detail {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 3rem;
+        }
+
+        .detail-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+            color: white;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .detail-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: white;
+            margin-bottom: 1rem;
+        }
+
+        .detail-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-stat-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-content {
+            padding: 2rem;
+        }
+
+        .detail-description {
+            margin-bottom: 2rem;
+        }
+
+        .detail-description h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .detail-description p {
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .modules-list {
+            margin-bottom: 2rem;
+        }
+
+        .modules-list h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .module-item {
+            background-color: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--color-primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .module-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            background-color: #e5e7eb;
+            color: var(--color-text);
+        }
+
+        .status-locked {
+            background-color: #e5e7eb;
+            color: var(--color-text-light);
+        }
+
+        .status-available {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-completed {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .module-description {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .module-activities {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+        }
+
+        .module-activity {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--color-text-light);
+        }
+
+        .detail-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .detail-actions .btn {
+            padding: 0.75rem 2rem;
+        }
+
+        .featured-trails {
+            margin-top: 4rem;
+        }
+
+        .featured-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .featured-card {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .featured-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .featured-content {
+            padding: 1.5rem;
+        }
+
+        .featured-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .featured-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent);
+        }
+
+        .footer-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .trails-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-header {
+                padding: 2rem 1rem;
+            }
+
+            .detail-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .detail-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Invest<span>Jovem</span></a>
+            <div class="nav-links">
+                <a href="trilhas.html">Trilhas</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="metas.html">Metas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#login" class="btn btn-outline">Entrar</a>
+                <a href="#cadastro" class="btn btn-primary">Cadastre-se</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="trails-hero">
+                <h2>Trilhas de Aprendizado</h2>
+                <p>Percursos educacionais estruturados para guiar seu aprendizado sobre investimentos de forma progressiva, do básico ao avançado.</p>
+                <a href="#trilhas" class="btn btn-primary">Explorar Trilhas</a>
+            </div>
+
+            <div class="trail-filters" id="trilhas">
+                <button class="filter-btn active">Todas</button>
+                <button class="filter-btn">Iniciante</button>
+                <button class="filter-btn">Intermediário</button>
+                <button class="filter-btn">Avançado</button>
+                <button class="filter-btn">Populares</button>
+                <button class="filter-btn">Novas</button>
+            </div>
+
+            <div class="trails-grid">
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-beginner">Iniciante</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Fundamentos Financeiros</h3>
+                        <p>Aprenda conceitos básicos como orçamento, poupança, juros compostos e inflação para construir uma base sólida.</p>
+                        <div class="trail-stats">
+                            <span>4 módulos</span>
+                            <span>12 lições</span>
+                            <span>2-3 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-75"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>75% concluído</span>
+                            <a href="trilha_fundamentos.html" class="btn btn-primary">Continuar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-beginner">Iniciante</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Primeiros Investimentos</h3>
+                        <p>Conheça opções de baixo risco como Tesouro Direto, CDBs, LCIs e LCAs, ideais para quem está começando.</p>
+                        <div class="trail-stats">
+                            <span>5 módulos</span>
+                            <span>15 lições</span>
+                            <span>3-4 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-25"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>25% concluído</span>
+                            <a href="trilha_investimentos.html" class="btn btn-primary">Continuar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-intermediate">Intermediário</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Diversificação e Estratégia</h3>
+                        <p>Aprenda a montar uma carteira diversificada e desenvolver estratégias para diferentes cenários econômicos.</p>
+                        <div class="trail-stats">
+                            <span>6 módulos</span>
+                            <span>18 lições</span>
+                            <span>4-5 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-0"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>Não iniciado</span>
+                            <a href="trilha_diversificacao.html" class="btn btn-primary">Começar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-advanced">Avançado</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Investimentos Temáticos</h3>
+                        <p>Explore áreas específicas como investimentos sustentáveis, tecnologia e mercados internacionais.</p>
+                        <div class="trail-stats">
+                            <span>5 módulos</span>
+                            <span>15 lições</span>
+                            <span>4-6 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-0"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>Bloqueado</span>
+                            <a href="#" class="btn btn-outline">Desbloquear</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-beginner">Iniciante</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Psicologia do Investidor</h3>
+                        <p>Entenda os vieses comportamentais que afetam decisões financeiras e aprenda a controlá-los.</p>
+                        <div class="trail-stats">
+                            <span>4 módulos</span>
+                            <span>12 lições</span>
+                            <span>2-3 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-50"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>50% concluído</span>
+                            <a href="trilha_psicologia.html" class="btn btn-primary">Continuar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trail-card">
+                    <div class="trail-image" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');">
+                        <span class="trail-level level-intermediate">Intermediário</span>
+                    </div>
+                    <div class="trail-content">
+                        <h3>Renda Variável</h3>
+                        <p>Aprenda sobre o mercado de ações, ETFs, FIIs e outros investimentos de renda variável.</p>
+                        <div class="trail-stats">
+                            <span>6 módulos</span>
+                            <span>18 lições</span>
+                            <span>4-5 horas</span>
+                        </div>
+                        <div class="trail-progress">
+                            <div class="progress-bar progress-0"></div>
+                        </div>
+                        <div class="trail-actions">
+                            <span>Bloqueado</span>
+                            <a href="#" class="btn btn-outline">Desbloquear</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trail-detail">
+                <div class="detail-header">
+                    <span class="detail-level level-beginner">Iniciante</span>
+                    <h2>Fundamentos Financeiros</h2>
+                    <p>Aprenda conceitos básicos como orçamento, poupança, juros compostos e inflação para construir uma base sólida para seus investimentos futuros.</p>
+                    <div class="detail-stats">
+                        <div class="detail-stat">
+                            <div class="detail-stat-icon">📚</div>
+                            <span>4 módulos</span>
+                        </div>
+                        <div class="detail-stat">
+                            <div class="detail-stat-icon">📝</div>
+                            <span>12 lições</span>
+                        </div>
+                        <div class="detail-stat">
+                            <div class="detail-stat-icon">⏱️</div>
+                            <span>2-3 horas</span>
+                        </div>
+                        <div class="detail-stat">
+                            <div class="detail-stat-icon">🏆</div>
+                            <span>5 conquistas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-description">
+                        <h3>Sobre esta Trilha</h3>
+                        <p>Esta trilha foi desenvolvida para quem está dando os primeiros passos no mundo financeiro. Aqui você aprenderá os conceitos fundamentais que servirão como base para toda a sua jornada de investimentos.</p>
+                        <p>Começaremos com noções básicas de orçamento pessoal, passando por conceitos como juros compostos, inflação e valor do dinheiro no tempo. Ao final, você terá uma compreensão sólida dos princípios que regem as finanças pessoais e estará pronto para começar a investir.</p>
+                        <p>Cada módulo combina teoria, exemplos práticos, exercícios interativos e quizzes para fixação do conteúdo. Não é necessário nenhum conhecimento prévio para iniciar esta trilha.</p>
+                    </div>
+
+                    <div class="modules-list">
+                        <h3>Módulos</h3>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <span class="module-title">1. Orçamento Pessoal</span>
+                                <span class="module-status status-completed">Concluído</span>
+                            </div>
+                            <p class="module-description">Aprenda a organizar suas finanças, controlar gastos e criar um orçamento eficiente.</p>
+                            <div class="module-activities">
+                                <span class="module-activity">📝 3 lições</span>
+                                <span class="module-activity">🎮 2 exercícios</span>
+                                <span class="module-activity">🧠 1 quiz</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <span class="module-title">2. Poupança e Reserva de Emergência</span>
+                                <span class="module-status status-completed">Concluído</span>
+                            </div>
+                            <p class="module-description">Entenda a importância de poupar e como construir sua reserva de emergência.</p>
+                            <div class="module-activities">
+                                <span class="module-activity">📝 3 lições</span>
+                                <span class="module-activity">🎮 1 exercício</span>
+                                <span class="module-activity">🧠 1 quiz</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <span class="module-title">3. Juros Compostos</span>
+                                <span class="module-status status-completed">Concluído</span>
+                            </div>
+                            <p class="module-description">Descubra o poder dos juros compostos e como eles podem transformar pequenos investimentos em grandes patrimônios.</p>
+                            <div class="module-activities">
+                                <span class="module-activity">📝 3 lições</span>
+                                <span class="module-activity">🎮 2 exercícios</span>
+                                <span class="module-activity">🧠 1 quiz</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <span class="module-title">4. Inflação e Poder de Compra</span>
+                                <span class="module-status status-available">Em andamento</span>
+                            </div>
+                            <p class="module-description">Compreenda como a inflação afeta seu dinheiro e por que é importante buscar rendimentos acima dela.</p>
+                            <div class="module-activities">
+                                <span class="module-activity">📝 3 lições</span>
+                                <span class="module-activity">🎮 2 exercícios</span>
+                                <span class="module-activity">🧠 1 quiz</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <a href="trilha_fundamentos.html" class="btn btn-primary">Continuar Trilha</a>
+                        <a href="#" class="btn btn-outline">Ver Conquistas</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-trails">
+                <h3 class="featured-title">Trilhas Recomendadas para Você</h3>
+                <div class="featured-grid">
+                    <div class="featured-card">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="featured-content">
+                            <h3>Primeiros Investimentos</h3>
+                            <p>Conheça opções de baixo risco como Tesouro Direto, CDBs, LCIs e LCAs.</p>
+                            <a href="trilha_investimentos.html" class="btn btn-primary">Continuar</a>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="featured-content">
+                            <h3>Psicologia do Investidor</h3>
+                            <p>Entenda os vieses comportamentais que afetam decisões financeiras.</p>
+                            <a href="trilha_psicologia.html" class="btn btn-primary">Continuar</a>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="featured-content">
+                            <h3>Planejamento Financeiro</h3>
+                            <p>Aprenda a planejar suas finanças para curto, médio e longo prazo.</p>
+                            <a href="#" class="btn btn-outline">Começar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Invest<span>Jovem</span></div>
+                <p class="footer-description">Plataforma educativa que combina investimentos financeiros e gamificação para engajar jovens no mundo das finanças.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="metas.html">Metas</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">Glossário</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 InvestJovem. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade básica para o protótipo
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Alternar classe ativa nos botões de filtro
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

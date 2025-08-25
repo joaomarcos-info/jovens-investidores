@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas Financeiras - InvestJovem</title>
+    <style>
+        :root {
+            --color-primary: #1E3A8A;
+            --color-secondary: #10B981;
+            --color-accent: #F59E0B;
+            --color-purple: #8B5CF6;
+            --color-coral: #F87171;
+            --color-turquoise: #06B6D4;
+            --color-bg: #F9FAFB;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-purple);
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7c3aed;
+        }
+
+        .section {
+            padding: 4rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .goals-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .goals-sidebar {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .goals-list {
+            list-style: none;
+        }
+
+        .goal-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .goal-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .goal-item.active {
+            background-color: #f3f4f6;
+            border-left-color: var(--color-secondary);
+        }
+
+        .goal-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .goal-item p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .goal-progress {
+            margin-top: 0.75rem;
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .progress-low {
+            background-color: var(--color-coral);
+            width: 20%;
+        }
+
+        .progress-medium {
+            background-color: var(--color-accent);
+            width: 45%;
+        }
+
+        .progress-high {
+            background-color: var(--color-secondary);
+            width: 75%;
+        }
+
+        .add-goal-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-goal-btn span {
+            font-size: 1.25rem;
+        }
+
+        .goal-detail {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .goal-header-left h2 {
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .goal-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #e5e7eb;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .goal-header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .goal-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: #f3f4f6;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-card .subvalue {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+
+        .goal-progress-detail {
+            margin-bottom: 2rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-header h3 {
+            font-size: 1.1rem;
+            color: var(--color-text);
+        }
+
+        .progress-header .percentage {
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+
+        .progress-bar-large {
+            height: 12px;
+            background-color: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--color-secondary);
+            border-radius: 6px;
+            width: 75%;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .goal-chart {
+            height: 300px;
+            margin-bottom: 2rem;
+            background-color: #f3f4f6;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+
+        .goal-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background-color: #f3f4f6;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .action-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .action-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        .create-goal-form {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-top: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .goal-templates {
+            margin-top: 3rem;
+        }
+
+        .templates-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .template-card {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .template-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .template-content {
+            padding: 1.5rem;
+        }
+
+        .template-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .template-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .template-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .template-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent);
+        }
+
+        .footer-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .goals-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Invest<span>Jovem</span></a>
+            <div class="nav-links">
+                <a href="trilhas.html">Trilhas</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="metas.html">Metas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#login" class="btn btn-outline">Entrar</a>
+                <a href="#cadastro" class="btn btn-primary">Cadastre-se</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Metas Financeiras</h2>
+                <p>Defina objetivos claros, acompanhe seu progresso e receba orientações personalizadas para alcançar seus sonhos financeiros.</p>
+            </div>
+
+            <div class="goals-dashboard">
+                <div class="goals-sidebar">
+                    <h3 class="sidebar-title">Minhas Metas</h3>
+                    <ul class="goals-list">
+                        <li class="goal-item active">
+                            <h3>Reserva de Emergência</h3>
+                            <p>R$ 9.000,00 até Dez/2025</p>
+                            <div class="goal-progress">
+                                <div class="progress-bar progress-high"></div>
+                            </div>
+                        </li>
+                        <li class="goal-item">
+                            <h3>Viagem para Europa</h3>
+                            <p>R$ 15.000,00 até Jul/2026</p>
+                            <div class="goal-progress">
+                                <div class="progress-bar progress-medium"></div>
+                            </div>
+                        </li>
+                        <li class="goal-item">
+                            <h3>Entrada do Apartamento</h3>
+                            <p>R$ 50.000,00 até Jan/2028</p>
+                            <div class="goal-progress">
+                                <div class="progress-bar progress-low"></div>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary add-goal-btn">
+                        <span>+</span> Nova Meta
+                    </button>
+                </div>
+
+                <div class="goal-detail">
+                    <div class="goal-header">
+                        <div class="goal-header-left">
+                            <span class="goal-category">Segurança Financeira</span>
+                            <h2>Reserva de Emergência</h2>
+                            <p>Fundo para cobrir 6 meses de despesas em caso de imprevistos</p>
+                        </div>
+                        <div class="goal-header-right">
+                            <button class="btn btn-outline">Editar</button>
+                            <button class="btn btn-secondary">Fazer Aporte</button>
+                        </div>
+                    </div>
+
+                    <div class="goal-stats">
+                        <div class="stat-card">
+                            <h4>Meta Total</h4>
+                            <div class="value">R$ 9.000,00</div>
+                            <div class="subvalue">6 meses de despesas</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Valor Atual</h4>
+                            <div class="value">R$ 6.750,00</div>
+                            <div class="subvalue">75% concluído</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Valor Restante</h4>
+                            <div class="value">R$ 2.250,00</div>
+                            <div class="subvalue">25% pendente</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Prazo</h4>
+                            <div class="value">7 meses</div>
+                            <div class="subvalue">Até Dez/2025</div>
+                        </div>
+                    </div>
+
+                    <div class="goal-progress-detail">
+                        <div class="progress-header">
+                            <h3>Progresso</h3>
+                            <span class="percentage">75%</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>R$ 0</span>
+                            <span>R$ 4.500</span>
+                            <span>R$ 9.000</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-chart">
+                        <div class="chart-placeholder">
+                            [Gráfico de evolução da meta ao longo do tempo]
+                        </div>
+                    </div>
+
+                    <div class="goal-actions">
+                        <div class="action-card">
+                            <div class="action-icon">💰</div>
+                            <h4>Fazer Aporte</h4>
+                            <p>Adicione valores à sua meta para alcançá-la mais rápido</p>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">📊</div>
+                            <h4>Ajustar Estratégia</h4>
+                            <p>Otimize seus investimentos para esta meta específica</p>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">🔄</div>
+                            <h4>Automatizar Aportes</h4>
+                            <p>Configure contribuições automáticas mensais</p>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">📱</div>
+                            <h4>Compartilhar</h4>
+                            <p>Mostre seu progresso e inspire seus amigos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="create-goal-form">
+                <h3 class="form-title">Criar Nova Meta Financeira</h3>
+                <div class="form-grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="goal-name">Nome da Meta</label>
+                            <input type="text" id="goal-name" placeholder="Ex: Reserva de Emergência">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-category">Categoria</label>
+                            <select id="goal-category">
+                                <option value="emergency">Segurança Financeira</option>
+                                <option value="travel">Viagem</option>
+                                <option value="education">Educação</option>
+                                <option value="property">Imóvel</option>
+                                <option value="vehicle">Veículo</option>
+                                <option value="retirement">Aposentadoria</option>
+                                <option value="other">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-description">Descrição</label>
+                            <textarea id="goal-description" placeholder="Descreva sua meta e por que ela é importante para você"></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label for="goal-amount">Valor Total (R$)</label>
+                            <input type="number" id="goal-amount" placeholder="Ex: 10000">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-date">Data Limite</label>
+                            <input type="date" id="goal-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-initial">Valor Inicial (R$)</label>
+                            <input type="number" id="goal-initial" placeholder="Ex: 1000">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-monthly">Aporte Mensal (R$)</label>
+                            <input type="number" id="goal-monthly" placeholder="Ex: 300">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn btn-outline">Cancelar</button>
+                    <button class="btn btn-primary">Criar Meta</button>
+                </div>
+            </div>
+
+            <div class="goal-templates">
+                <h3 class="templates-title">Modelos de Metas Populares</h3>
+                <div class="templates-grid">
+                    <div class="template-card">
+                        <div class="template-image" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="template-content">
+                            <h3>Reserva de Emergência</h3>
+                            <p>Fundo para cobrir 3-6 meses de despesas em caso de imprevistos</p>
+                            <div class="template-stats">
+                                <span>Prazo médio: 12 meses</span>
+                                <span>Prioridade: Alta</span>
+                            </div>
+                            <button class="btn btn-primary template-btn">Usar Modelo</button>
+                        </div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-image" style="background-image: url('https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="template-content">
+                            <h3>Viagem dos Sonhos</h3>
+                            <p>Planeje e economize para aquela viagem especial</p>
+                            <div class="template-stats">
+                                <span>Prazo médio: 18 meses</span>
+                                <span>Prioridade: Média</span>
+                            </div>
+                            <button class="btn btn-primary template-btn">Usar Modelo</button>
+                        </div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-image" style="background-image: url('https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="template-content">
+                            <h3>Entrada do Imóvel</h3>
+                            <p>Economize para dar entrada no seu primeiro imóvel</p>
+                            <div class="template-stats">
+                                <span>Prazo médio: 36 meses</span>
+                                <span>Prioridade: Alta</span>
+                            </div>
+                            <button class="btn btn-primary template-btn">Usar Modelo</button>
+                        </div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-image" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');"></div>
+                        <div class="template-content">
+                            <h3>Educação Continuada</h3>
+                            <p>Invista em cursos, especializações ou pós-graduação</p>
+                            <div class="template-stats">
+                                <span>Prazo médio: 24 meses</span>
+                                <span>Prioridade: Média</span>
+                            </div>
+                            <button class="btn btn-primary template-btn">Usar Modelo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Invest<span>Jovem</span></div>
+                <p class="footer-description">Plataforma educativa que combina investimentos financeiros e gamificação para engajar jovens no mundo das finanças.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="metas.html">Metas</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">Glossário</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 InvestJovem. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade básica para o protótipo
+        document.addEventListener('DOMContentLoaded', function() {
+            const addGoalBtn = document.querySelector('.add-goal-btn');
+            const createGoalForm = document.querySelector('.create-goal-form');
+            const goalItems = document.querySelectorAll('.goal-item');
+            const cancelBtn = document.querySelector('.form-buttons .btn-outline');
+            
+            // Mostrar/ocultar formulário de criação de meta
+            addGoalBtn.addEventListener('click', function() {
+                createGoalForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            cancelBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Selecionar meta ativa
+            goalItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    goalItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

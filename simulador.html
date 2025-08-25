@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Investimentos - InvestJovem</title>
+    <style>
+        :root {
+            --color-primary: #1E3A8A;
+            --color-secondary: #10B981;
+            --color-accent: #F59E0B;
+            --color-purple: #8B5CF6;
+            --color-coral: #F87171;
+            --color-turquoise: #06B6D4;
+            --color-bg: #F9FAFB;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section {
+            padding: 4rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .simulator-container {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .simulator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .range-slider {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .range-slider input {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+        }
+
+        .range-slider input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-secondary);
+            cursor: pointer;
+        }
+
+        .range-values {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+
+        .simulator-results {
+            background-color: #f3f4f6;
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .results-header {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .results-header h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .result-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-card h4 {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .result-card .subvalue {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 2rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comparison-table th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card h3 span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .info-card p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+
+        .info-card ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info-card ul li:before {
+            content: '✓';
+            color: var(--color-secondary);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent);
+        }
+
+        .footer-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .simulator-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Invest<span>Jovem</span></a>
+            <div class="nav-links">
+                <a href="trilhas.html">Trilhas</a>
+                <a href="simulador.html">Simulador</a>
+                <a href="metas.html">Metas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#login" class="btn btn-outline">Entrar</a>
+                <a href="#cadastro" class="btn btn-primary">Cadastre-se</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simulador de Investimentos</h2>
+                <p>Experimente diferentes cenários de investimento e veja como seu dinheiro pode crescer ao longo do tempo. Sem riscos, sem compromisso, apenas aprendizado.</p>
+            </div>
+
+            <div class="simulator-container">
+                <div class="simulator-form">
+                    <div>
+                        <div class="form-group">
+                            <label for="investment-type">Tipo de Investimento</label>
+                            <select id="investment-type">
+                                <option value="tesouro-selic">Tesouro Selic</option>
+                                <option value="tesouro-ipca">Tesouro IPCA+</option>
+                                <option value="cdb">CDB</option>
+                                <option value="lci">LCI/LCA</option>
+                                <option value="poupanca">Poupança</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="initial-amount">Valor Inicial (R$)</label>
+                            <input type="number" id="initial-amount" value="1000" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="monthly-contribution">Aporte Mensal (R$)</label>
+                            <input type="number" id="monthly-contribution" value="200" min="0" step="50">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label for="investment-period">Período de Investimento</label>
+                            <div class="range-slider">
+                                <input type="range" id="investment-period" min="1" max="30" value="10">
+                                <div class="range-values">
+                                    <span>1 ano</span>
+                                    <span id="period-value">10 anos</span>
+                                    <span>30 anos</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest-rate">Taxa de Juros Anual (%)</label>
+                            <div class="range-slider">
+                                <input type="range" id="interest-rate" min="2" max="15" value="8" step="0.5">
+                                <div class="range-values">
+                                    <span>2%</span>
+                                    <span id="rate-value">8%</span>
+                                    <span>15%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tax-rate">Alíquota de Imposto (%)</label>
+                            <select id="tax-rate">
+                                <option value="0">Isento (LCI/LCA)</option>
+                                <option value="15">15% (mais de 2 anos)</option>
+                                <option value="17.5">17,5% (até 2 anos)</option>
+                                <option value="20">20% (até 1 ano)</option>
+                                <option value="22.5">22,5% (até 6 meses)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button id="calculate-btn" class="btn btn-primary" style="width: 100%;">Simular Investimento</button>
+            </div>
+
+            <div class="simulator-results">
+                <div class="results-header">
+                    <h3>Resultados da Simulação</h3>
+                    <p>Veja como seu investimento pode crescer ao longo do tempo</p>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4>Valor Total</h4>
+                        <div class="value">R$ 49.422,56</div>
+                        <div class="subvalue">Em 10 anos</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>Valor Investido</h4>
+                        <div class="value">R$ 25.000,00</div>
+                        <div class="subvalue">Principal</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>Rendimento</h4>
+                        <div class="value">R$ 24.422,56</div>
+                        <div class="subvalue">Juros</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>Rentabilidade</h4>
+                        <div class="value">97,69%</div>
+                        <div class="subvalue">No período</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        [Gráfico de evolução do investimento ao longo do tempo]
+                    </div>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Ano</th>
+                            <th>Valor Investido</th>
+                            <th>Rendimento</th>
+                            <th>Saldo Final</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>R$ 3.400,00</td>
+                            <td>R$ 272,00</td>
+                            <td>R$ 3.672,00</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>R$ 5.800,00</td>
+                            <td>R$ 836,16</td>
+                            <td>R$ 6.636,16</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>R$ 8.200,00</td>
+                            <td>R$ 1.730,89</td>
+                            <td>R$ 9.930,89</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>R$ 13.000,00</td>
+                            <td>R$ 5.040,00</td>
+                            <td>R$ 18.040,00</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>R$ 25.000,00</td>
+                            <td>R$ 24.422,56</td>
+                            <td>R$ 49.422,56</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3><span>1</span> Entenda o Poder dos Juros Compostos</h3>
+                    <p>Os juros compostos são um dos conceitos mais poderosos em finanças. Eles representam "juros sobre juros" - quando seus rendimentos também geram rendimentos.</p>
+                    <p>Com tempo suficiente, mesmo pequenos investimentos podem crescer significativamente graças a este efeito.</p>
+                    <ul>
+                        <li>Quanto mais tempo investido, maior o impacto dos juros compostos</li>
+                        <li>Começar cedo é mais importante que o valor inicial</li>
+                        <li>Aportes regulares potencializam o efeito dos juros compostos</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3><span>2</span> Dicas para Maximizar seus Resultados</h3>
+                    <p>Pequenas mudanças em sua estratégia de investimento podem fazer uma grande diferença no resultado final.</p>
+                    <ul>
+                        <li>Invista regularmente, mesmo que sejam pequenos valores</li>
+                        <li>Reinvista os rendimentos sempre que possível</li>
+                        <li>Diversifique seus investimentos para equilibrar risco e retorno</li>
+                        <li>Considere o impacto dos impostos na rentabilidade final</li>
+                        <li>Tenha paciência - investimentos são uma maratona, não uma corrida</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Invest<span>Jovem</span></div>
+                <p class="footer-description">Plataforma educativa que combina investimentos financeiros e gamificação para engajar jovens no mundo das finanças.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="metas.html">Metas</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">Glossário</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 InvestJovem. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Simulador de Investimentos - Funcionalidade básica
+        document.addEventListener('DOMContentLoaded', function() {
+            const periodSlider = document.getElementById('investment-period');
+            const periodValue = document.getElementById('period-value');
+            const rateSlider = document.getElementById('interest-rate');
+            const rateValue = document.getElementById('rate-value');
+            const calculateBtn = document.getElementById('calculate-btn');
+
+            // Atualiza os valores exibidos quando os sliders são movidos
+            periodSlider.addEventListener('input', function() {
+                periodValue.textContent = this.value + ' anos';
+            });
+
+            rateSlider.addEventListener('input', function() {
+                rateValue.textContent = this.value + '%';
+            });
+
+            // Simulação de cálculo quando o botão é clicado
+            calculateBtn.addEventListener('click', function() {
+                // Aqui seria implementada a lógica real de cálculo
+                // Esta é apenas uma simulação visual para o protótipo
+                
+                // Animação simples para feedback visual
+                this.textContent = 'Calculando...';
+                setTimeout(() => {
+                    this.textContent = 'Simular Investimento';
+                    alert('Simulação realizada com sucesso! Os resultados são apenas ilustrativos neste protótipo.');
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
